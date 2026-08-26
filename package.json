@@ -6,6 +6,8 @@
     "dev": "npm run db:ensure && next dev",
     "build": "prisma generate && next build",
     "start": "next start",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint",
     "test": "vitest run",
     "db:ensure": "tsx scripts/ensure-db.ts",
