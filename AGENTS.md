@@ -31,7 +31,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 | 왜 이렇게 동작해야 하나 (설계 원칙 P1~P12) | `docs/03-scenarios.md` §6 |
 | 할 일 카드 판정 기준 · 소진율 계산식 | `docs/04-engagement.md` E2 / E3 |
 | 화면 · 컴포넌트 · 색상 토큰 · 인터랙션 · 접근성 | `docs/05-design.md` |
-| 무엇을 통과하면 끝인가 (검증) | SSOT 없음 → `docs/harness/00-ssot.md` 04절이 가리키는 네 곳 |
+| 무엇을 통과하면 끝인가 (검증) | `scripts/verify/` · `npm run verify` — 아직 스크립트로 안 옮긴 규칙은 `docs/harness/00-ssot.md` 04절 |
 | 어떻게 실행·시드·리셋하나 | `README.md` §명령어 |
 | Next.js 16 / Prisma 7 API가 왜 다른가 | `node_modules/next/dist/docs/` · `docs/HANDOVER.md` §4 알아둘 함정 |
 | 지금 어디까지 구현됐나 | `docs/HANDOVER.md` §1 — **일부 낡음.** 참고만 하고 판단 근거로 쓰지 않는다 |
@@ -54,6 +54,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   예외 하나 — `docs/06-architecture.md` §1 `실제 설치 버전` 표는 `package.json`이 우선한다.
 - **작업 범위는 Issue가 정한다.** 범위가 늘면 Issue를 고치거나 새로 만든다. PR 설명에 몰아넣지 않는다.
 - **원본을 고치는 변경은 커밋 메시지에 명시한다.**
+- **보호 경로는 승인 없이 바꿀 수 없다.** `docs/01-requirements.md` · `docs/06-architecture.md`
+  · `docs/harness/00-ssot.md` · `scripts/verify/` 가 대상이다. 바꿔야 하는 작업을 만나면
+  직접 승인하지 않고 멈춰 `NEEDS_HUMAN` 을 선언한다. 승인은 사람이 `npm run approve` 로 한다.
+  절차는 `docs/harness/00-ssot.md` §보호 경로와 승인
 - **충돌이 나면 자신의 판단대로 행동하지 않는다.**
   - 참고 문서·구현 ↔ SSOT → SSOT를 따르고 반대쪽을 고친다
   - Issue ↔ SSOT, SSOT ↔ SSOT → **`NEEDS_HUMAN`을 선언하고 멈춘다.** 추정·절충·우회하지 않는다
