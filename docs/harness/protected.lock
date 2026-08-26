@@ -1,0 +1,15 @@
+# SSOT 보호 경로 잠금 파일
+#
+# 이 파일을 직접 편집하지 않는다. 승인은 아래 명령으로만 한다.
+#   npm run approve -- "<사유>"
+# 정책: docs/harness/00-ssot.md §보호 경로와 승인
+#
+# 승인자: nolbu <jason.nolbu@gmail.com>
+# 승인 시각: 2026-08-26T05:47:54.621Z
+# 사유: SSOT 보호 경로 최초 승인 — 검증 규칙 원본을 scripts/verify/ 로 지정
+
+0a5c88fb9be5b1688b925063862606534367b66cfdbb5a400830bb4f911a7d3c  docs/01-requirements.md
+fe5564be40e71b18649a61470bde636c50fa0aef294fe0aecb5552dd04686f93  docs/06-architecture.md
+772e51613793ddb67ab7bd2608473aaeef41a7ab405bb60141396184fd84ea18  docs/harness/00-ssot.md
+c9957ae3e1c2e34ce5c94d320fb88fe7791608aa231d995fbda9882089cd8243  scripts/verify/arch-check.ts
+dfaac6f23335b6dcc00262bee983fabdfa06aaf33d638aa3d481ce6088d487af  scripts/verify/protected.ts
