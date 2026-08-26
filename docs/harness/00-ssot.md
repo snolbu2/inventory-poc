@@ -19,7 +19,7 @@
 | 01  | 재고 도메인    | `docs/01-requirements.md` | 확정 |
 | 02  | 아키텍처       | `docs/06-architecture.md` | 확정 |
 | 03  | 개별 작업      | 해당 GitHub Issue         | 확정 |
-| 04  | 검증 규칙      | `scripts/verify/`         | 확정 |
+| 04  | 검증 규칙      | `docs/harness/02-verification.md` | 확정 |
 | 05  | 구현·검증 루프 | 추후 생성                 | 미정 |
 
 ---
@@ -101,30 +101,29 @@ PR, 커밋 메시지, 대화 기록은 SSOT가 아니다.
 
 ## 04. 검증 규칙
 
-**원본:** `scripts/verify/`
+**원본:** `docs/harness/02-verification.md`
 
-검증 규칙은 문서가 아니라 **실행되는 스크립트**다. 읽고 해석하는 것이 아니라 돌려서 통과·실패가 나온다.
+검증 규칙은 이 문서가 정하고, `scripts/verify/` 는 그것을 기계로 옮긴 **구현체**다.
+문서와 스크립트가 다르면 문서가 맞다. 스크립트를 고친다.
 
-`npm run verify` 가 이 디렉터리의 검사를 순서대로 실행한다.
+다음을 판단할 때 사용한다.
 
-| 검사 | 파일 | 무엇을 지키는가 |
-| ---------- | ---------------------------- | ------------------------------------------- |
-| Protected  | `scripts/verify/protected.ts`  | 보호 경로가 승인 없이 바뀌지 않는다 |
-| Arch Check | `scripts/verify/arch-check.ts` | 재고 변경이 `applyMovement()` 를 거친다 |
+- 게이트와 실행 단계
+- 각 검사가 무엇을 지키는가
+- 검사가 지켜야 할 계약
+- 새 검사를 추가하는 절차
+- 검증 DB 격리
+- 게이트에 포함되지 않은 검사
+- 아직 스크립트가 없는 규칙
 
-새 검증 규칙은 **여기에 스크립트로 추가한다.** 문서에 산문으로 적지 않는다.
-검사는 실패 시 반드시 0이 아닌 코드로 끝나야 한다. 통과만 하는 검사는 검증이 아니다.
+**규칙을 적는 것과 게이트가 되는 것은 다르다.** 문서에만 있는 규칙은 통과·실패를 만들지 않는다.
+게이트로 만들려면 `scripts/verify/` 에 스크립트를 추가해야 하며, 그 절차는 원본 문서에 있다.
 
-### 아직 옮기지 않은 것
+### 예외
 
-이행 중이다. 아래는 여전히 문서에만 있고 스크립트가 없다.
+**실제 실행 단계와 순서는 `package.json` 의 `verify` 스크립트가 우선한다.**
 
-- `docs/01-requirements.md` §7 완료 기준 12항
-- `docs/06-architecture.md` §9 자동 테스트로 지킬 불변식 7항
-- `docs/07-plan.md` §2 QA 체크리스트
-- `docs/07-plan.md` M1~M7 각 검증 항목
-
-스크립트로 옮기기 전까지 위 네 곳을 참조한다. 다만 **새 규칙을 저기에 더 쓰지는 않는다.**
+단계를 추가·변경할 때 `docs/harness/02-verification.md` 도 함께 갱신한다.
 
 ---
 
@@ -173,7 +172,8 @@ SSOT 는 아무 때나 바뀌면 안 된다. 아래 경로는 **보호 경로**�
 | `docs/01-requirements.md`  | 재고 도메인 SSOT    |
 | `docs/06-architecture.md`  | 아키텍처 SSOT       |
 | `docs/harness/00-ssot.md`  | SSOT 지정과 정책    |
-| `scripts/verify/`          | 검증 규칙 SSOT      |
+| `docs/harness/02-verification.md` | 검증 규칙 SSOT |
+| `scripts/verify/`          | 검증 규칙 구현체    |
 
 `scripts/verify/protected.ts` 가 `npm run verify` 의 **첫 단계**로 실행되어,
 보호 경로의 해시를 `docs/harness/protected.lock` 과 비교한다.

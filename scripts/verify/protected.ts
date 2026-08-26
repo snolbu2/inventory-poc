@@ -28,7 +28,9 @@ const PROTECTED: { path: string; why: string }[] = [
   { path: 'docs/01-requirements.md', why: '재고 도메인 SSOT' },
   { path: 'docs/06-architecture.md', why: '아키텍처 SSOT' },
   { path: 'docs/harness/00-ssot.md', why: 'SSOT 지정과 정책' },
-  { path: 'scripts/verify/', why: '검증 규칙 SSOT' },
+  { path: 'docs/harness/02-verification.md', why: '검증 규칙 SSOT' },
+  // 규칙의 원본은 문서지만, 구현체를 몰래 지우면 게이트가 사라지므로 함께 잠근다
+  { path: 'scripts/verify/', why: '검증 규칙 구현체' },
 ]
 
 // ─────────────────────────── 해시
@@ -165,7 +167,7 @@ const diff = compare(current, lock)
 if (isClean(diff)) {
   for (const entry of PROTECTED) {
     const n = expand(entry.path).length
-    console.log(`  ✅ ${entry.path.padEnd(28)} ${entry.why} (${n}개 파일)`)
+    console.log(`  ✅ ${entry.path.padEnd(33)} ${entry.why} (${n}개 파일)`)
   }
   console.log('\n보호 경로는 승인된 상태와 같다.')
   process.exit(0)

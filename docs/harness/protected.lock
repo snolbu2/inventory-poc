@@ -5,11 +5,12 @@
 # 정책: docs/harness/00-ssot.md §보호 경로와 승인
 #
 # 승인자: nolbu <jason.nolbu@gmail.com>
-# 승인 시각: 2026-08-26T05:47:54.621Z
-# 사유: SSOT 보호 경로 최초 승인 — 검증 규칙 원본을 scripts/verify/ 로 지정
+# 승인 시각: 2026-08-26T06:47:30.756Z
+# 사유: 검증 규칙 SSOT 를 scripts/verify/ 에서 docs/harness/02-verification.md 로 이전
 
 0a5c88fb9be5b1688b925063862606534367b66cfdbb5a400830bb4f911a7d3c  docs/01-requirements.md
 fe5564be40e71b18649a61470bde636c50fa0aef294fe0aecb5552dd04686f93  docs/06-architecture.md
-772e51613793ddb67ab7bd2608473aaeef41a7ab405bb60141396184fd84ea18  docs/harness/00-ssot.md
+b5fe3c3211e84f8faaa9a71e3b85d821554a27cba4c6a77d070fc1cd838670dc  docs/harness/00-ssot.md
+f74e22d57142dd337d48ba43e942ae5d034e940ec4e34249c5f5282319482609  docs/harness/02-verification.md
 c9957ae3e1c2e34ce5c94d320fb88fe7791608aa231d995fbda9882089cd8243  scripts/verify/arch-check.ts
-dfaac6f23335b6dcc00262bee983fabdfa06aaf33d638aa3d481ce6088d487af  scripts/verify/protected.ts
+c67f67ca69c8ff00751ae49cfe569cd306777f421036ffaf9b78aa8f622f4284  scripts/verify/protected.ts
