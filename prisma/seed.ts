@@ -84,7 +84,7 @@ async function main() {
   const transit = await db.location.create({ data: { name: '배송 중', type: LOCATION_TYPES.TRANSIT } })
   await db.location.create({ data: { name: '폐기', type: LOCATION_TYPES.DISPOSAL } })
 
-  // ───────── 상품 8종
+  // ───────── 상품 12종 (뒤 4종은 비건쿠키 라인)
   const P = await Promise.all(
     (
       [
@@ -96,12 +96,17 @@ async function main() {
         ['DOG-SALMON-80', '연어 트릿 80g', 45],
         ['DOG-BEEF-120', '소고기 육포 120g', 60],
         ['DOG-CHICKSTICK-10', '치킨 스틱 10p', 30],
+        ['DOG-VCOOKIE-STRAWBERRY-40', '비건쿠키 딸기 40g', 60],
+        ['DOG-VCOOKIE-CARROT-40', '비건쿠키 당근 40g', 60],
+        ['DOG-VCOOKIE-BLUEBERRY-40', '비건쿠키 블루베리 40g', 60],
+        ['DOG-VCOOKIE-SWEETPOTATO-40', '비건쿠키 고구마 40g', 60],
       ] as [string, string, number][]
     ).map(([sku, name, alert]) =>
       db.product.create({ data: { sku, name, expiryAlertDays: alert } })
     )
   )
   const [cheese, milkgum, duckneck, jerky, sweetpotato, salmon, beef, chickstick] = P
+  const [vcStrawberry, vcCarrot, vcBlueberry, vcSweetpotato] = P.slice(8)
 
   // ───────── 헬퍼 — 전부 applyMovement / allocateLots를 통과한다
   type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0]
@@ -269,6 +274,13 @@ async function main() {
   console.log('▸ 25~20일 전 — 2차 발송 (LEFO: 넉넉한 로트만 나간다)')
   await transfer(ffA, [{ product: cheese, qty: 160 }], 25, 21)
   await transfer(ffB, [{ product: beef, qty: 40 }], 24, 20)
+
+  // 한 배치에서 구운 신제품이므로 유통기한이 같다 = 상품별 로트 1개씩
+  console.log('▸ 18일 전 — 비건쿠키 4종 신제품 첫 입고 (각 80개)')
+  await inbound(vcStrawberry, d(150), 80, 18)
+  await inbound(vcCarrot, d(150), 80, 18)
+  await inbound(vcBlueberry, d(150), 80, 18)
+  await inbound(vcSweetpotato, d(150), 80, 18)
 
   console.log('▸ 16~5일 전 — 자사창고 출고 (FEFO: 임박분부터 나간다)')
   await outbound(cheese, 12, 16, 'SALE')
