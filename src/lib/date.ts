@@ -10,6 +10,20 @@ export function today(): Date {
   return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
 }
 
+/** KST 는 UTC+9. 서머타임이 없어 고정 오프셋으로 충분하다 */
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000
+
+/**
+ * 지금이 KST 로 며칠인가 — 날짜만 남기고 UTC 자정으로 고정한다.
+ *
+ * 서버 시간대와 무관하게 같은 값이 나온다. `today()` 는 서버 로컬 달력을 쓰므로
+ * UTC 서버에서는 KST 와 하루가 어긋난다 (KST 00:00~08:59 구간).
+ */
+export function todayKst(now: Date = new Date()): Date {
+  const shifted = new Date(now.getTime() + KST_OFFSET_MS)
+  return new Date(Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate()))
+}
+
 export function addDays(base: Date, days: number): Date {
   const d = new Date(base)
   d.setUTCDate(d.getUTCDate() + days)
