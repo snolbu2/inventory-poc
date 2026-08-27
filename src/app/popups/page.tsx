@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Badge } from '@/components/StatusBadge'
-import { getPopupList, popupPeriod } from '@/lib/popup'
-import { POPUP_STATUS, POPUP_STATUS_LABEL, type PopupStatus } from '@/lib/constants'
+import { getPopupList, popupPeriod, popupStatusLabel } from '@/lib/popup'
+import { POPUP_STATUS, type PopupStatus } from '@/lib/constants'
 
 export const dynamic = 'force-dynamic'
 
@@ -48,16 +48,18 @@ export default async function PopupsPage() {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Badge tone={TONE[p.status as PopupStatus]}>
-                {POPUP_STATUS_LABEL[p.status as PopupStatus]}
+              <Badge tone={p.ended ? 'gray' : TONE[p.status as PopupStatus]}>
+                {popupStatusLabel(p.status as PopupStatus, p.ended)}
               </Badge>
               <span className="text-sub">›</span>
             </div>
           </div>
           <p className="mt-1.5 text-[10.5px] text-[#a9a3b8]">
-            {p.status === POPUP_STATUS.PREP
-              ? '반출서만 작성된 상태입니다. 아직 재고는 움직이지 않았습니다'
-              : '행사 중 · 추가 반출과 정산을 여기서 합니다'}
+            {p.ended
+              ? '행사 기간이 끝났습니다 · 정산이 남아 있습니다'
+              : p.status === POPUP_STATUS.PREP
+                ? '반출서만 작성된 상태입니다. 아직 재고는 움직이지 않았습니다'
+                : '행사 중 · 추가 반출과 정산을 여기서 합니다'}
           </p>
         </Link>
       ))}

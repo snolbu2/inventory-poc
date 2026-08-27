@@ -1,8 +1,14 @@
 import type { Prisma } from '@/generated/prisma/client'
 import { db } from './db'
 import { applyMovement, reverseMovement } from './stock'
-import { MOVEMENT_TYPES, POPUP_STATUS, REASON_CODES } from './constants'
-import { dateOnly } from './date'
+import {
+  MOVEMENT_TYPES,
+  POPUP_STATUS,
+  POPUP_STATUS_LABEL,
+  REASON_CODES,
+  type PopupStatus,
+} from './constants'
+import { dateOnly, todayKst } from './date'
 
 /**
  * 팝업 = 여러 번 재고가 들어갔다가 마지막에 한 번 정산되는 임시 거점.
@@ -45,6 +51,29 @@ export function tallyPopup(movements: MovementLike[], popupLocationId: number): 
   }
 }
 
+// ───────────────────────── 기간 판정
+
+/**
+ * 팝업 기간이 지났는가 (Issue #5).
+ *
+ * 종료일은 **그 날짜까지 포함한다.** 종료일 당일은 진행이고,
+ * 다음 날 00:00 KST 부터 종료다. 서버가 UTC 여도 KST 달력으로 판정한다.
+ */
+export function isPopupEnded(endDate: Date, now: Date = new Date()): boolean {
+  return todayKst(now).getTime() > dateOnly(endDate).getTime()
+}
+
+/**
+ * 화면에 보일 상태 문구 — 서버·화면이 같은 기준을 쓰도록 한 곳에 둔다.
+ *
+ * 저장된 상태값(PREP·ACTIVE·SETTLING·CLOSED)은 건드리지 않는다.
+ * `CLOSED` 는 정산까지 끝난 것이므로 기간과 무관하게 `종료` 다.
+ */
+export function popupStatusLabel(status: PopupStatus, ended: boolean): string {
+  if (status === POPUP_STATUS.CLOSED) return POPUP_STATUS_LABEL.CLOSED
+  return ended ? '기간 종료' : POPUP_STATUS_LABEL[status]
+}
+
 // ───────────────────────── 조회
 
 export async function getPopupList() {
@@ -59,6 +88,7 @@ export async function getPopupList() {
     status: p.status,
     startDate: p.startDate,
     endDate: p.endDate,
+    ended: isPopupEnded(p.endDate),
     onHand: p.location.lots.reduce((s, l) => s + l.quantity, 0),
     ...tallyPopup(p.movements, p.locationId),
   }))
@@ -134,6 +164,7 @@ export async function getPopupDetail(popupId: number) {
 
   return {
     popup,
+    ended: isPopupEnded(popup.endDate),
     totals,
     byProduct: [...byProduct.values()].sort((a, b) => b.shipped - a.shipped || a.name.localeCompare(b.name, 'ko')),
     /** 정산 입력 대상 — 팝업에 남아 있는 로트 (유통기한을 보존해야 복귀 로트가 맞는다) */
